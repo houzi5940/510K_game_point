@@ -1,0 +1,1283 @@
+
+/* App.css - 优化后的样式文件 */
+
+/* 全局样式 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.App {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.App-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 30px 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.App-header h1 {
+  color: white;
+  font-size: 2rem;
+  margin: 0;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.App-main {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+  min-height: 500px;
+}
+
+/* 游戏设置区域 */
+.setup-section {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.setup-title {
+  font-size: 1.8rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.setup-description {
+  text-align: center;
+  color: #7f8c8d;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+.player-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.player-input {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.player-label {
+  font-weight: 600;
+  color: #34495e;
+  font-size: 0.95rem;
+}
+
+.base-amount-input {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+/* 输入框样式 */
+.mobile-friendly-input {
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+.mobile-friendly-input:focus {
+  outline: none;
+  border-color: #667eea;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.mobile-friendly-input:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.mobile-friendly-input.small-input {
+  padding: 8px 12px;
+  font-size: 14px;
+  width: 80px;
+}
+
+.mobile-friendly-input.readonly-input {
+  background-color: #f0f0f0 !important;
+  cursor: not-allowed;
+  font-weight: 600;
+}
+
+.mobile-friendly-input.score-positive {
+  color: #27ae60;
+  background-color: #e8f8f0;
+  border-color: #27ae60;
+}
+
+.mobile-friendly-input.score-negative {
+  color: #e74c3c;
+  background-color: #fdedec;
+  border-color: #e74c3c;
+}
+
+/* 按钮样式 */
+.start-button,
+.add-round-button,
+.continue-round-button,
+.modify-round-button,
+.reset-button {
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.start-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+}
+
+.start-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+}
+
+.add-round-button {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  box-shadow: 0 4px 6px rgba(17, 153, 142, 0.3);
+}
+
+.add-round-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(17, 153, 142, 0.4);
+}
+
+.continue-round-button,
+.modify-round-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  flex: 1;
+  max-width: 200px;
+}
+
+.reset-button {
+  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+  color: white;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.start-button:disabled,
+.add-round-button:disabled,
+.continue-round-button:disabled,
+.modify-round-button:disabled,
+.reset-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 错误提示 */
+.error-message {
+  background-color: #fdedec;
+  border: 1px solid #e74c3c;
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c0392b;
+  font-weight: 500;
+}
+
+.error-icon {
+  font-size: 1.2rem;
+}
+
+/* 错误横幅 */
+.error-banner {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #fdedec;
+  border: 2px solid #e74c3c;
+  border-radius: 8px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateX(-50%) translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+.error-banner-icon {
+  font-size: 1.2rem;
+}
+
+.error-banner-text {
+  color: #c0392b;
+  font-weight: 500;
+}
+
+.error-banner-dismiss {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #c0392b;
+  padding: 0 5px;
+}
+
+/* 加载覆盖层 */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-message {
+  margin-top: 15px;
+  color: #7f8c8d;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* 游戏区域 */
+.game-section {
+  padding: 10px;
+}
+
+/* 标签页 */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.tab-button {
+  padding: 12px 24px;
+  border: 2px solid #e0e0e0;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  font-weight: 600;
+  color: #7f8c8d;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.tab-button:hover {
+  background-color: #f0f0f0;
+  color: #2c3e50;
+}
+
+.tab-button.active {
+  background-color: white;
+  border-bottom: 2px solid white;
+  color: #667eea;
+  border-color: #e0e0e0;
+  margin-bottom: -2px;
+}
+
+.tab-content {
+  padding: 25px;
+  border: 2px solid #e0e0e0;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  min-height: 400px;
+  background-color: #fafafa;
+}
+
+.scores-tab {
+  background-color: #fafafa;
+}
+
+/* 轮次输入区域 */
+.round-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.round-header h2 {
+  color: #2c3e50;
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.base-amount-display {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.base-amount-display .label {
+  color: #7f8c8d;
+}
+
+.base-amount-display .value {
+  color: #667eea;
+  font-size: 1.2rem;
+}
+
+/* 快捷操作栏 */
+.quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 12px 15px;
+  background-color: #fff;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.quick-action-btn {
+  padding: 8px 16px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.quick-action-btn:hover {
+  background-color: #c0392b;
+  transform: translateY(-1px);
+}
+
+.quick-action-hint {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* 团队分配区域 */
+.team-allocation-section {
+  margin-bottom: 25px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.team-allocation-section h3 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.team-setup {
+  display: flex;
+  gap: 20px;
+}
+
+.team-column {
+  flex: 1;
+  padding: 15px;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+}
+
+.team-column.team-red {
+  background-color: #fef5f5;
+  border-color: #e74c3c;
+}
+
+.team-column.team-blue {
+  background-color: #f5f9ff;
+  border-color: #3498db;
+}
+
+.team-column h4 {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+.team-player {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: white;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.team-player .player-name {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.remove-from-team-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.remove-from-team-btn:hover {
+  background-color: #c0392b;
+  transform: scale(1.1);
+}
+
+.mobile-friendly-select {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mobile-friendly-select:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+/* 移动端用户标签页 */
+.mobile-user-tabs {
+  margin-bottom: 25px;
+}
+
+.mobile-user-tab-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.mobile-user-tab-button {
+  flex: 1;
+  min-width: 100px;
+  padding: 12px 16px;
+  background-color: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #7f8c8d;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.mobile-user-tab-button:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.mobile-user-tab-button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: #667eea;
+}
+
+.team-badge {
+  font-size: 0.9rem;
+}
+
+.mobile-user-tab-content {
+  display: none;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+}
+
+.mobile-user-tab-content.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+/* 得分汇总卡片 */
+.all-scores-summary-mobile {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.all-scores-summary-mobile h4 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.all-scores-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.score-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  border: 2px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.score-card.positive {
+  border-color: #27ae60;
+  background-color: #e8f8f0;
+}
+
+.score-card.negative {
+  border-color: #e74c3c;
+  background-color: #fdedec;
+}
+
+.score-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.player-name-small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.score-value-large {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.score-card.positive .score-value-large {
+  color: #27ae60;
+}
+
+.score-card.negative .score-value-large {
+  color: #e74c3c;
+}
+
+/* 炸弹输入区域 */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.bomb-types-input {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bomb-type-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background: linear-gradient(135deg, #eef7ff 0%, #f0f4ff 100%);
+  border-radius: 8px;
+  border: 1px solid #cce5ff;
+}
+
+.bomb-label {
+  font-weight: 600;
+  color: #2c3e50;
+  min-width: 60px;
+  font-size: 0.95rem;
+}
+
+.bomb-input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bomb-type-input input {
+  width: 70px;
+  padding: 8px;
+  border: 2px solid #cce5ff;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 玩家名称样式 */
+.player-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-indicator {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  font-weight: 500;
+  background-color: #f0f0f0;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.bomb-type-input input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.quick-set-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.quick-set-btn {
+  width: 28px;
+  height: 32px;
+  border: 1px solid #cce5ff;
+  background-color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #667eea;
+  transition: all 0.2s ease;
+}
+
+.quick-set-btn:hover {
+  background-color: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+/* 获胜团队选择 */
+.winning-team-section {
+  margin-top: 25px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+}
+
+.winning-team-section h3 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.winning-team-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.team-option {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  background-color: #fafafa;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.team-option:hover {
+  background-color: #f0f0f0;
+  border-color: #667eea;
+}
+
+.team-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.option-text {
+  font-weight: 500;
+  color: #2c3e50;
+  font-size: 0.95rem;
+}
+
+/* 轮次操作按钮 */
+.round-actions {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+}
+
+.round-actions .add-round-button {
+  min-width: 200px;
+}
+
+/* 游戏控制 */
+.game-controls {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid #e0e0e0;
+}
+
+/* 分数表格区域 */
+.scores-display {
+  margin-top: 20px;
+}
+
+.scores-display h3 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.scores-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+/* 总分表格 */
+.overview-scores-table-container {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  overflow: hidden;
+  background-color: white;
+}
+
+.overview-scores-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.overview-scores-table th,
+.overview-scores-table td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+  min-width: 80px;
+}
+
+.overview-scores-table thead th {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.overview-scores-table tfoot td {
+  background-color: #f5f7fa;
+  font-weight: 700;
+  font-size: 1.1rem;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+}
+
+.total-label {
+  background-color: #f5f7fa;
+}
+
+.total-score.score-positive {
+  color: #27ae60;
+}
+
+.total-score.score-negative {
+  color: #e74c3c;
+}
+
+.overview-scores-table-body-wrapper {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.overview-scores-table-body {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.overview-scores-table-body td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+}
+
+.overview-scores-table-body tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.overview-scores-table-body tbody tr:hover {
+  background-color: #f0f4ff;
+}
+
+.round-label {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.score-positive {
+  color: #27ae60;
+  font-weight: 600;
+}
+
+.score-negative {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+/* 各轮详情 */
+.rounds-details {
+  margin-top: 25px;
+}
+
+.rounds-details h3 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.round-detail {
+  margin-bottom: 20px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+}
+
+.round-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.round-detail h4 {
+  color: #2c3e50;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.base-amount-badge {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.scores-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.scores-table th,
+.scores-table td {
+  padding: 10px;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+}
+
+.scores-table th {
+  background-color: #f5f7fa;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.scores-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.scores-table tbody tr:hover {
+  background-color: #f0f4ff;
+}
+
+.player-name-cell {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.bomb-details-cell {
+  min-width: 150px;
+}
+
+.bomb-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+}
+
+.bomb-tag {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.no-bombs {
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+.score-change-cell {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.team-cell {
+  min-width: 100px;
+}
+
+.team-badge-small {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.team-badge-small.team-red {
+  background-color: #fef5f5;
+  color: #e74c3c;
+  border: 1px solid #e74c3c;
+}
+
+.team-badge-small.team-blue {
+  background-color: #f5f9ff;
+  color: #3498db;
+  border: 1px solid #3498db;
+}
+
+/* 空状态 */
+.no-scores-message {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  opacity: 0.5;
+}
+
+.no-scores-message p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+/* Toast 提示 */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateX(-50%) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+.toast-success {
+  background-color: #e8f8f0;
+  border: 2px solid #27ae60;
+}
+
+.toast-error {
+  background-color: #fdedec;
+  border: 2px solid #e74c3c;
+}
+
+.toast-info {
+  background-color: #eef7ff;
+  border: 2px solid #667eea;
+}
+
+.toast-icon {
+  font-size: 1.2rem;
+}
+
+.toast-message {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .App {
+    padding: 10px;
+  }
+
+  .App-header {
+    padding: 20px 15px;
+    margin-bottom: 20px;
+  }
+
+  .App-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .App-main {
+    padding: 20px 15px;
+  }
+
+  .setup-section {
+    padding: 15px 10px;
+  }
+
+  .setup-title {
+    font-size: 1.5rem;
+  }
+
+  .tab-button {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  .tab-content {
+    padding: 15px;
+  }
+
+  .team-setup {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .team-column {
+    width: 100%;
+  }
+
+  .all-scores-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .score-card {
+    padding: 10px;
+  }
+
+  .player-name-small {
+    font-size: 0.8rem;
+  }
+
+  .score-value-large {
+    font-size: 1.2rem;
+  }
+
+  .bomb-type-input {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .bomb-input-group {
+    justify-content: center;
+  }
+
+  .winning-team-options {
+    gap: 8px;
+  }
+
+  .team-option {
+    padding: 10px 12px;
+  }
+
+  .overview-scores-table th,
+  .overview-scores-table td {
+    padding: 8px 5px;
+    font-size: 0.9rem;
+    min-width: 60px;
+  }
+
+  .scores-actions {
+    flex-direction: column;
+  }
+
+  .continue-round-button,
+  .modify-round-button {
+    max-width: none;
+    width: 100%;
+  }
+
+  .round-detail-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .bomb-tags {
+    justify-content: flex-start;
+  }
+
+  .scores-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .App-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .mobile-user-tab-button {
+    min-width: 80px;
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .all-scores-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .score-card {
+    padding: 8px;
+  }
+
+  .quick-set-btn {
+    width: 24px;
+    height: 28px;
+    font-size: 11px;
+  }
+
+  .bomb-type-input input {
+    width: 60px;
+  }
+}
